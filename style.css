@@ -1,0 +1,718 @@
+
+Style · CSS
+* {
+  box-sizing: border-box;
+}
+ 
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef1f6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  padding: 40px 20px;
+}
+ 
+.app {
+  width: 100%;
+  max-width: 720px;
+}
+ 
+/* ---------- progress dots ---------- */
+.progress {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+ 
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d3d9e3;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+ 
+.dot.active {
+  background: #3b82f6;
+  transform: scale(1.2);
+}
+ 
+/* ---------- card ---------- */
+.card {
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(20, 30, 60, 0.08);
+  padding: 48px 40px;
+  text-align: center;
+  animation: fadeIn 0.35s ease;
+}
+ 
+.card.hidden {
+  display: none;
+}
+ 
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+ 
+h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1d29;
+}
+ 
+.subtitle {
+  margin: 0 0 36px;
+  color: #8a90a2;
+  font-size: 15px;
+}
+ 
+/* ---------- step 1 : hand row ---------- */
+.hands-row {
+  display: flex;
+  justify-content: center;
+  gap: 70px;
+  flex-wrap: wrap;
+}
+ 
+.hand-option {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 10px;
+  border-radius: 16px;
+  transition: transform 0.25s ease;
+}
+ 
+.hand-option:hover {
+  transform: translateY(-4px);
+}
+ 
+.hand-svg-container {
+  width: 140px;
+  height: 196px;
+}
+ 
+.hand-svg-container.big {
+  width: 300px;
+  height: 420px;
+  margin: 0 auto;
+}
+ 
+.hand-svg-container.mirror .hand-illustration {
+  transform: scaleX(-1);
+  transform-origin: 50% 50%;
+}
+ 
+.hand-illustration {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+ 
+.hand-illustration .palm {
+  fill: #ffffff;
+  stroke: #1a1d29;
+  stroke-width: 3;
+  transition: filter 0.25s ease;
+}
+ 
+.hand-illustration .crease {
+  stroke: #c9cede;
+  stroke-width: 1.5;
+  fill: none;
+}
+ 
+.hand-illustration .knuckle {
+  stroke: #c9cede;
+  stroke-width: 1.5;
+}
+ 
+.hand-illustration .finger rect {
+  fill: #ffffff;
+  stroke: #1a1d29;
+  stroke-width: 3;
+  transition: fill 0.2s ease, stroke 0.2s ease, filter 0.2s ease;
+}
+ 
+/* hover glow on the whole hand (step 1) */
+.hand-option:hover .hand-illustration .palm,
+.hand-option:hover .hand-illustration .finger rect {
+  stroke: #3b82f6;
+}
+ 
+.hand-option:hover .hand-illustration {
+  filter: drop-shadow(0 0 14px rgba(59, 130, 246, 0.55));
+}
+ 
+.hand-option.selected .hand-illustration {
+  filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.75));
+}
+ 
+.hand-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #6b7280;
+}
+ 
+.hand-option:hover .hand-label,
+.hand-option.selected .hand-label {
+  color: #3b82f6;
+}
+ 
+/* ---------- step 2 : finger selection ---------- */
+.big-hand-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+ 
+#bigHandContainer .finger {
+  cursor: pointer;
+}
+ 
+#bigHandContainer .finger:hover rect {
+  fill: #dbeafe;
+  stroke: #3b82f6;
+}
+ 
+#bigHandContainer .finger.selected rect {
+  fill: #bfdbfe;
+  stroke: #3b82f6;
+  filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.6));
+}
+ 
+/* floating tooltip label, e.g. "Thumb" */
+.finger-tooltip {
+  position: absolute;
+  background: #1a1d29;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  pointer-events: none;
+  transform: translate(-50%, -130%);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 5;
+}
+ 
+.finger-tooltip.visible {
+  opacity: 1;
+}
+ 
+/* green checkmark badge on the selected finger */
+.finger-badge {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #22c55e;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 6;
+}
+ 
+.finger-badge.visible {
+  opacity: 1;
+}
+ 
+/* ---------- buttons ---------- */
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+ 
+.back-btn {
+  background: none;
+  border: none;
+  color: #6b7280;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 12px 8px;
+}
+ 
+.back-btn:hover {
+  color: #1a1d29;
+}
+ 
+.continue-btn {
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  padding: 13px 34px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+ 
+.continue-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+ 
+.continue-btn:not(:disabled):hover {
+  background: #2563eb;
+}
+ 
+/* =========================================================
+   DASHBOARD / SCREENS (step 3 & 4)
+   ========================================================= */
+.app {
+  max-width: 420px;
+}
+ 
+.screen {
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(20, 30, 60, 0.08);
+  overflow: hidden;
+  animation: fadeIn 0.35s ease;
+}
+ 
+.screen.hidden {
+  display: none;
+}
+ 
+/* ---------- topbar ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #f0f1f5;
+}
+ 
+.topbar-title {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+  text-align: right;
+}
+ 
+.topbar-settings .topbar-title {
+  margin-left: 0;
+  text-align: left;
+  color: #1a1d29;
+  font-size: 17px;
+}
+ 
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: #eef1f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+ 
+.icon-btn:hover {
+  background: #dbeafe;
+}
+ 
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: #1a1d29;
+}
+ 
+/* battery indicator, placed left next to the profile icon */
+.battery-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1a1d29;
+}
+ 
+.battery-icon {
+  width: 26px;
+  height: 13px;
+  border: 2px solid #1a1d29;
+  border-radius: 3px;
+  position: relative;
+  padding: 1.5px;
+}
+ 
+.battery-icon::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: 3px;
+  width: 3px;
+  height: 5px;
+  background: #1a1d29;
+  border-radius: 0 2px 2px 0;
+}
+ 
+.battery-fill {
+  height: 100%;
+  background: #22c55e;
+  border-radius: 1px;
+  width: 82%;
+}
+ 
+/* ---------- cards grid ---------- */
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 20px;
+}
+ 
+.dash-card {
+  background: #f7f8fb;
+  border-radius: 18px;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
+}
+ 
+.dash-card:active {
+  transform: scale(0.97);
+}
+ 
+.dash-card.on {
+  background: #eaf2ff;
+  border-color: #3b82f6;
+}
+ 
+.dash-card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+ 
+.dash-card.on .dash-card-icon {
+  background: #3b82f6;
+}
+ 
+.dash-card-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: #1a1d29;
+}
+ 
+.dash-card.on .dash-card-icon svg {
+  stroke: #ffffff;
+}
+ 
+.dash-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1d29;
+}
+ 
+.dash-card-sub {
+  font-size: 12px;
+  color: #8a90a2;
+}
+ 
+.dash-card.on .dash-card-sub {
+  color: #3b82f6;
+  font-weight: 600;
+}
+ 
+/* toggle switch used on the Light card */
+.toggle-switch {
+  width: 40px;
+  height: 22px;
+  border-radius: 12px;
+  background: #d3d9e3;
+  position: relative;
+  align-self: flex-end;
+  margin-top: -30px;
+  transition: background 0.2s ease;
+}
+ 
+.toggle-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+}
+ 
+.dash-card.on .toggle-switch {
+  background: #3b82f6;
+}
+ 
+.dash-card.on .toggle-switch::after {
+  transform: translateX(18px);
+}
+ 
+/* =========================================================
+   BOTTOM SHEET (Mode / Grip / Sensitivity / Connection / Calibration)
+   ========================================================= */
+.sheet-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 20, 35, 0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 50;
+}
+ 
+.sheet-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+ 
+.sheet {
+  background: #fff;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 24px 24px 0 0;
+  padding: 14px 24px 26px;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+ 
+.sheet-overlay.visible .sheet {
+  transform: translateY(0);
+}
+ 
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: #e2e5ec;
+  margin: 0 auto 16px;
+}
+ 
+.sheet h3 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  color: #1a1d29;
+}
+ 
+.mode-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #f7f8fb;
+  margin-bottom: 10px;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+ 
+.mode-option.selected {
+  border-color: #3b82f6;
+  background: #eaf2ff;
+}
+ 
+.mode-option-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+ 
+.mode-option-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke: #1a1d29;
+}
+ 
+.mode-option-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1d29;
+}
+ 
+.slider-row {
+  margin: 10px 0 20px;
+}
+ 
+.slider-row input[type="range"] {
+  width: 100%;
+}
+ 
+.slider-value {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: #3b82f6;
+  margin-bottom: 6px;
+}
+ 
+.sheet-status-text {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 18px;
+}
+ 
+.sheet-action-btn {
+  width: 100%;
+  background: #eaf2ff;
+  color: #3b82f6;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+ 
+.progress-bar-track {
+  width: 100%;
+  height: 8px;
+  background: #eef1f6;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+ 
+.progress-bar-fill {
+  height: 100%;
+  background: #3b82f6;
+  width: 0%;
+  transition: width 1.6s linear;
+}
+ 
+.sheet-close {
+  width: 100%;
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  padding: 13px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+ 
+/* =========================================================
+   PROFILE / SETTINGS PAGE
+   ========================================================= */
+.profile-body {
+  padding: 30px 24px 34px;
+  text-align: center;
+}
+ 
+.avatar-lg {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #eaf2ff;
+  margin: 0 auto 16px;
+  position: relative;
+}
+ 
+.avatar-lg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 40px;
+  height: 40px;
+  background: #3b82f6;
+  border-radius: 50%;
+  top: 14px;
+}
+ 
+.profile-body h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  color: #1a1d29;
+}
+ 
+.profile-sub {
+  margin: 0 0 26px;
+  font-size: 13px;
+  color: #8a90a2;
+}
+ 
+.info-list {
+  text-align: left;
+  background: #f7f8fb;
+  border-radius: 16px;
+  padding: 4px 16px;
+  margin-bottom: 24px;
+}
+ 
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid #eceef3;
+  font-size: 14px;
+}
+ 
+.info-row:last-child {
+  border-bottom: none;
+}
+ 
+.info-label {
+  color: #8a90a2;
+}
+ 
+.info-value {
+  color: #1a1d29;
+  font-weight: 600;
+}
+ 
+.danger-btn {
+  width: 100%;
+  background: #fff0f0;
+  color: #ef4444;
+  border: none;
+  padding: 13px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+ 

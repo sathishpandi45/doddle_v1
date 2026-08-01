@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prosthetic Finger Control</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- progress dots (only visible during onboarding) -->
+  <div class="progress" id="progress">
+    <div class="dot active" data-step="1"></div>
+    <div class="dot" data-step="2"></div>
+  </div>
+
+  <!-- STEP 1 : choose hand -->
+  <section class="card" id="step1">
+    <h1>Select Your Hand</h1>
+    <p class="subtitle">Choose the hand you want to configure.</p>
+
+    <div class="hands-row">
+      <div class="hand-option" data-hand="right">
+        <div class="hand-svg-container"></div>
+        <span class="hand-label">RIGHT HAND</span>
+      </div>
+
+      <div class="hand-option" data-hand="left">
+        <div class="hand-svg-container mirror"></div>
+        <span class="hand-label">LEFT HAND</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2 : choose finger -->
+  <section class="card hidden" id="step2">
+    <h1>Select Your Finger Type</h1>
+    <p class="subtitle">Choose the finger you'd like to configure.</p>
+
+    <div class="big-hand-wrap">
+      <div class="hand-svg-container big" id="bigHandContainer"></div>
+    </div>
+
+    <div class="actions">
+      <button class="back-btn" id="backBtn">&larr; Back</button>
+      <button class="continue-btn" id="continueBtn" disabled>Continue</button>
+    </div>
+  </section>
+
+  <!-- STEP 3 : main dashboard / home screen -->
+  <section class="screen hidden" id="step3">
+    <header class="topbar">
+      <button class="icon-btn" id="userBtn" aria-label="Profile & settings"></button>
+      <div class="battery-indicator" id="batteryIndicator">
+        <div class="battery-icon"><div class="battery-fill" id="batteryFill"></div></div>
+        <span id="batteryPercent">82%</span>
+      </div>
+      <div class="topbar-title">
+        <span id="topbarHandLabel">Right Hand</span> · <span id="topbarFingerLabel">Index</span>
+      </div>
+    </header>
+
+    <div class="cards-grid" id="cardsGrid">
+      <!-- cards injected by script.js -->
+    </div>
+  </section>
+
+  <!-- STEP 4 : user info / settings -->
+  <section class="screen hidden" id="step4">
+    <header class="topbar topbar-settings">
+      <button class="icon-btn back-icon-btn" id="settingsBackBtn" aria-label="Back"></button>
+      <div class="topbar-title">Profile &amp; Settings</div>
+    </header>
+
+    <div class="profile-body">
+      <div class="avatar-lg" id="avatarLg"></div>
+      <h2 id="profileName">Guest User</h2>
+      <p class="profile-sub" id="profileDevice">Device connected to <span id="profileHandFinger">Right Hand · Index</span></p>
+
+      <div class="info-list">
+        <div class="info-row">
+          <span class="info-label">Battery</span>
+          <span class="info-value" id="infoBattery">82%</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Connection</span>
+          <span class="info-value" id="infoConnection">Connected</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Firmware</span>
+          <span class="info-value">v1.2.0</span>
+        </div>
+      </div>
+
+      <button class="danger-btn" id="changeHandBtn">Change Hand / Finger</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- bottom sheet (used by Mode, Grip, Sensitivity, Connection, Calibration cards) -->
+<div class="sheet-overlay" id="sheetOverlay">
+  <div class="sheet" id="sheet">
+    <div class="sheet-handle"></div>
+    <h3 id="sheetTitle">Title</h3>
+    <div id="sheetBody"></div>
+    <button class="sheet-close" id="sheetClose">Done</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
